@@ -1,16 +1,21 @@
 // Ruta: src/nucleo/repositorio.ts
-// Contrato de acceso a datos. Las rutas solo conocen esta interfaz, así que pasar a MongoDB o
-// Firestore es escribir otra clase que la cumpla (p. ej. RepositorioMongo, RepositorioFirestore)
-// y cambiarla en src/datos/almacen.ts. Todos los métodos son async aunque la memoria no lo necesite.
+// Contrato de acceso a datos. Las rutas solo conocen esta interfaz; hay dos implementaciones:
+// RepositorioMemoria (aquí) y RepositorioFirestore (repositorioFirestore.ts). Cuál usa cada colección
+// se decide en src/datos/almacen.ts. Todos los métodos son async aunque la memoria no lo necesite.
+import { conflicto } from './errores.js';
 
 export interface Entidad {
   id: string;
 }
 
 export interface Repositorio<T extends Entidad> {
+  /** Filtra por igualdad en cada campo dado. */
   listar(filtro?: Partial<T>): Promise<T[]>;
   obtener(id: string): Promise<T | null>;
+  /** Crea el documento; lanza 409 si el id ya existe. */
   crear(datos: T): Promise<T>;
+  /** Crea o reemplaza el documento completo. */
+  guardar(datos: T): Promise<T>;
   actualizar(id: string, cambios: Partial<T>): Promise<T | null>;
   eliminar(id: string): Promise<boolean>;
 }
@@ -36,6 +41,11 @@ export class RepositorioMemoria<T extends Entidad> implements Repositorio<T> {
   }
 
   async crear(datos: T): Promise<T> {
+    if (this.filas.has(datos.id)) throw conflicto(`${datos.id} ya existe.`);
+    return this.guardar(datos);
+  }
+
+  async guardar(datos: T): Promise<T> {
     this.filas.set(datos.id, structuredClone(datos));
     return structuredClone(datos);
   }

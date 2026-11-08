@@ -26,5 +26,5 @@ export const manejarErrores: ErrorRequestHandler = (error, _req, res, _next) => 
     return;
   }
   console.error(error);
-  res.status(500).json({ error: 'ERROR_INTERNO', mensaje: 'Algo salió mal en la API simulada.' });
+  res.status(500).json({ error: 'ERROR_INTERNO', mensaje: 'Algo salió mal en la API.' });
 };

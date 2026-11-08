@@ -19,7 +19,7 @@ export function crearApp() {
   if (RETRASO_MS > 0) app.use((_req, _res, next) => void setTimeout(next, RETRASO_MS));
 
   app.get('/salud', (_req, res) => {
-    res.json({ ok: true, servicio: 'vecinos-api-mock', hora: Date.now() });
+    res.json({ ok: true, servicio: 'vecinos-api', hora: Date.now() });
   });
 
   const v1 = express.Router();
