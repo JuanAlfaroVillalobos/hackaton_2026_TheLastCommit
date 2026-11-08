@@ -27,7 +27,7 @@ export default function IngresarPantalla() {
   const [clave, setClave] = useState('');
   const [enviando, setEnviando] = useState(false);
 
-  // Hoy contra la API simulada (cuenta de prueba: ana@vecinos.pe / vecinos123); en A2, Firebase Auth.
+  // Hoy contra la API con sesión simulada (cuenta de prueba: ana@vecinos.pe / vecinos123); en A2, Firebase Auth.
   const enviar = async () => {
     if (!correo.trim() || !clave) {
       Alert.alert('Ingresar', 'Escribe tu correo y tu clave.');

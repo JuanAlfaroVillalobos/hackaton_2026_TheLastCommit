@@ -1,6 +1,6 @@
 // Ruta: src/nucleo/api/cliente.ts
-// Cliente HTTP de la API simulada (api-mock/ en la raíz del repo). Mientras Firebase está desactivado,
-// los servicios de cada módulo llaman a `api()` en vez de a Firestore o a las funciones invocables.
+// Cliente HTTP de la API (api/ en la raíz del repo). La app no usa el SDK de Firebase: los servicios
+// de cada módulo llaman a `api()` y la API guarda en Firestore (o en memoria, lo que aún es mock).
 // URL: EXPO_PUBLIC_API_URL si existe; si no, la IP de la computadora que corre Metro, en el puerto 3000.
 import Constants from 'expo-constants';
 

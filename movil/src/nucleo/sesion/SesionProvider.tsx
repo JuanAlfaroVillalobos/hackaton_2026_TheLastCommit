@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import * as SecureStore from 'expo-secure-store';
 import { api, fijarToken } from '@/nucleo/api';
 
-// FIREBASE DESACTIVADO: la sesión viene de la API simulada (api-mock/). Al volver a Firebase Auth,
+// FIREBASE DESACTIVADO: la sesión viene de la API (api/, aún simulada). Al volver a Firebase Auth,
 // `ingresar`/`salir` llaman a signInWithEmailAndPassword/signOut, `usuario` sale de onAuthStateChanged
 // y el ID token se manda a la API con fijarToken(). Las pantallas no cambian.
 
@@ -47,7 +47,7 @@ async function guardarToken(token: string | null): Promise<void> {
 }
 
 /**
- * @description Expone el usuario de la sesión (hoy de la API simulada) y un modo de desarrollo para entrar sin cuenta.
+ * @description Expone el usuario de la sesión (hoy de la API, aún simulada) y un modo de desarrollo para entrar sin cuenta.
  */
 export function SesionProvider({ children }: { children: ReactNode }) {
   const [usuario, setUsuario] = useState<UsuarioSesion | null>(null);
